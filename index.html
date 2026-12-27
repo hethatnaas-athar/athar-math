@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>أثر لرياضيات التعليم المتوسط — الأستاذ النعاس هتهات</title>
+  <meta name="description" content="منصة أثر لرياضيات التعليم المتوسط — دروس، ملخصات، تمارين واختبارات مصحّحة للأستاذ النعاس هتهات" />
+  <meta name="theme-color" content="#0f2744" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="أثر للرياضيات" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #0f2744;
+      --navy-light: #183a63;
+      --gold: #c9972c;
+      --gold-soft: #f9f1dc;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1b2638;
+      --muted: #5b687c;
+      --border: #e3e8f0;
+      --success: #157347;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 39, 68, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 20px 16px 22px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      border: 2px solid rgba(201, 151, 44, 0.85);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #0f2744;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .brand-text p {
+      font-size: 0.88rem;
+      color: #d7e3f3;
+      font-weight: 600;
+    }
+
+    /* Install Banner */
+    .install-bar {
+      max-width: 900px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: none;
+    }
+
+    .install-bar.visible {
+      display: block;
+    }
+
+    .install-card {
+      background: var(--gold-soft);
+      border: 1px solid #e7cf93;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .install-card span {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #6a4c08;
+    }
+
+    .btn-install {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-install:active {
+      transform: scale(0.98);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+    }
+
+    /* Search + Refresh Row */
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--navy);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .btn-refresh {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-refresh:hover {
+      background: #eef3f9;
+    }
+
+    /* Level Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn .count {
+      background: #edf1f7;
+      color: var(--navy);
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .tab-btn.active .count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    /* Status Bar */
+    .status-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Files Grid */
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .file-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .file-card:hover {
+      border-color: #c7d5e8;
+    }
+
+    .file-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .pdf-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: #fdf0ef;
+      color: #c0392b;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #f7d6d2;
+      letter-spacing: 0.5px;
+    }
+
+    .file-info h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #edf3fa;
+      color: var(--navy);
+    }
+
+    .tag.gold {
+      background: var(--gold-soft);
+      color: #7c5809;
+    }
+
+    .tag.size {
+      background: #f1f3f6;
+      color: var(--muted);
+      direction: ltr;
+    }
+
+    .file-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border-top: 1px solid #f0f3f8;
+      padding-top: 12px;
+    }
+
+    .btn-action {
+      text-decoration: none;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+
+    .btn-open {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-download {
+      background: #eef3f9;
+      color: var(--navy);
+      border: 1px solid #d7e2f0;
+    }
+
+    .btn-action:active {
+      opacity: 0.85;
+    }
+
+    /* Empty & Loading States */
+    .state-box {
+      background: var(--card);
+      border: 1px dashed #cbd5e4;
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .state-box p {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #e3e8f0;
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Help Box */
+    .help-details {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+    }
+
+    .help-details summary {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .help-details ol {
+      margin-top: 10px;
+      padding-right: 20px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .help-details li {
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 16px 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      margin-top: 24px;
+    }
+
+    footer strong {
+      color: var(--navy);
+    }
+
+    @media (max-width: 480px) {
+      .brand-logo { width: 54px; height: 54px; }
+      .brand-text h1 { font-size: 1.1rem; }
+      .brand-text p { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <img src="./icon-192.png" alt="شعار أثر للرياضيات" class="brand-logo" />
+      <div class="brand-text">
+        <h1>أثر لرياضيات التعليم المتوسط</h1>
+        <p>الأستاذ النعاس هتهات • دروس، ملخصات، تمارين واختبارات</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="installBar" class="install-bar">
+    <div class="install-card">
+      <span>ثبّت تطبيق «أثر للرياضيات» على شاشة هاتفك للوصول السريع</span>
+      <button id="installBtn" class="btn-install" type="button">تثبيت التطبيق</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="controls-row">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="ابحث عن مستوى، فصل، أو شهادة..." autocomplete="off" />
+        <span class="search-icon" aria-hidden="true">🔍</span>
+      </div>
+      <button id="refreshBtn" class="btn-refresh" type="button" title="تحديث قائمة الملفات">
+        ↻ تحديث
+      </button>
+    </div>
+
+    <nav class="tabs" id="levelTabs" aria-label="المستويات الدراسية">
+      <button class="tab-btn active" data-level="all">الكل <span class="count" id="count-all">0</span></button>
+      <button class="tab-btn" data-level="1am">أولى متوسط <span class="count" id="count-1am">0</span></button>
+      <button class="tab-btn" data-level="2am">ثانية متوسط <span class="count" id="count-2am">0</span></button>
+      <button class="tab-btn" data-level="3am">ثالثة متوسط <span class="count" id="count-3am">0</span></button>
+      <button class="tab-btn" data-level="4am">رابعة متوسط (BEM) <span class="count" id="count-4am">0</span></button>
+    </nav>
+
+    <div class="status-note">
+      <span id="statusText">جارٍ تحميل قائمة الدروس...</span>
+      <span id="cacheText"></span>
+    </div>
+
+    <section id="filesContainer" aria-live="polite">
+      <div class="state-box">
+        <div class="spinner"></div>
+        <p>جارٍ جلب الملفات من المكتبة...</p>
+      </div>
+    </section>
+
+    <details class="help-details">
+      <summary>كيف تُثبّت التطبيق على شاشة هاتفك؟</summary>
+      <ol>
+        <li><strong>على أندرويد (Chrome):</strong> اضغط على النقاط الثلاث (⋮) في أعلى المتصفح، ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li>
+        <li><strong>على آيفون (Safari):</strong> اضغط على زر المشاركة في الأسفل، ثم اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li>
+      </ol>
+    </details>
+  </main>
+
+  <footer>
+    <strong>أثر لرياضيات التعليم المتوسط</strong> — إعداد الأستاذ النعاس هتهات
+  </footer>
+
+  <script>
+    const REPO_OWNER = 'hethatnaas-athar';
+    const REPO_NAME = 'athar-math';
+    const BRANCH = 'main';
+    const CACHE_KEY = 'athar_math_files_v1';
+    const CACHE_TTL_MS = 60 * 60 * 1000; // ساعة واحدة
+
+    let allFiles = [];
+    let currentLevel = 'all';
+
+    const LEVEL_LABELS = {
+      '1am': 'السنة الأولى متوسط',
+      '2am': 'السنة الثانية متوسط',
+      '3am': 'السنة الثالثة متوسط',
+      '4am': 'السنة الرابعة متوسط',
+      'other': 'ملفات ومراجعات'
+    };
+
+    function detectLevel(path) {
+      const s = path.toLowerCase();
+      if (/1\s*متوسط|أولى|اولى|الأولى|الاولى|1am|1م/.test(s)) return '1am';
+      if (/2\s*متوسط|ثانية|الثانية|2am|2م/.test(s)) return '2am';
+      if (/3\s*متوسط|ثالثة|الثالثة|3am|3م/.test(s)) return '3am';
+      if (/4\s*متوسط|رابعة|الرابعة|4am|4م|شهادة|بيام|bem/.test(s)) return '4am';
+      return 'other';
+    }
+
+    function detectTermBadge(path) {
+      if (/الأول|الاول|الفصل\s*1/.test(path)) return { label: 'الفصل الأول', order: 1 };
+      if (/الثاني|الفصل\s*2/.test(path)) return { label: 'الفصل الثاني', order: 2 };
+      if (/الثالث|الفصل\s*3/.test(path)) return { label: 'الفصل الثالث', order: 3 };
+      if (/شهادة|بيام|bem/i.test(path)) return { label: 'تحضير الشهادة', order: 4 };
+      return { label: '', order: 5 };
+    }
+
+    function formatSize(bytes) {
+      if (!bytes || isNaN(bytes)) return '';
+      if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function cleanTitle(path) {
+      const filename = path.split('/').pop();
+      return filename.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+    }
+
+    function buildRelativeUrl(path) {
+      return './' + path.split('/').map(encodeURIComponent).join('/');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function processItems(rawItems) {
+      const levelOrder = { '1am': 1, '2am': 2, '3am': 3, '4am': 4, 'other': 5 };
+      return rawItems
+        .filter((item) => item.path && item.path.toLowerCase().endsWith('.pdf'))
+        .map((item) => {
+          const level = detectLevel(item.path);
+          const term = detectTermBadge(item.path);
+          return {
+            path: item.path,
+            title: cleanTitle(item.path),
+            level,
+            levelLabel: LEVEL_LABELS[level],
+            termLabel: term.label,
+            termOrder: term.order,
+            levelOrder: levelOrder[level],
+            sizeText: formatSize(item.size),
+            url: buildRelativeUrl(item.path)
+          };
+        })
+        .sort((a, b) => {
+          if (a.levelOrder !== b.levelOrder) return a.levelOrder - b.levelOrder;
+          if (a.termOrder !== b.termOrder) return a.termOrder - b.termOrder;
+          return a.title.localeCompare(b.title, 'ar');
+        });
+    }
+
+    function updateCounts() {
+      const counts = { all: allFiles.length, '1am': 0, '2am': 0, '3am': 0, '4am': 0 };
+      for (const f of allFiles) {
+        if (counts[f.level] !== undefined) counts[f.level]++;
+      }
+      for (const key of Object.keys(counts)) {
+        const el = document.getElementById('count-' + key);
+        if (el) el.textContent = counts[key];
+      }
+    }
+
+    function renderFiles() {
+      const container = document.getElementById('filesContainer');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = allFiles.filter((f) => {
+        const matchesLevel = currentLevel === 'all' || f.level === currentLevel;
+        const matchesQuery =
+          !query ||
+          f.title.toLowerCase().includes(query) ||
+          f.levelLabel.toLowerCase().includes(query) ||
+          f.termLabel.toLowerCase().includes(query);
+        return matchesLevel && matchesQuery;
+      });
+
+      document.getElementById('statusText').textContent =
+        filtered.length === 0
+          ? 'لا توجد ملفات مطابقة حالياً'
+          : `عرض ${filtered.length} ملف من أصل ${allFiles.length}`;
+
+      if (filtered.length === 0) {
+        const msg =
+          currentLevel !== 'all' && !query
+            ? 'لم تُرفع ملفات لهذا المستوى بعد؛ ستُضاف قريباً بإذن الله.'
+            : 'لم يتم العثور على ملفات تطابق بحثك.';
+        container.innerHTML = `<div class="state-box"><p>${msg}</p></div>`;
+        return;
+      }
+
+      const cardsHtml = filtered
+        .map((f) => {
+          const termTag = f.termLabel ? `<span class="tag gold">${escapeHtml(f.termLabel)}</span>` : '';
+          const sizeTag = f.sizeText ? `<span class="tag size">${escapeHtml(f.sizeText)}</span>` : '';
+          return `
+            <article class="file-card">
+              <div class="file-top">
+                <div class="pdf-badge">PDF</div>
+                <div class="file-info">
+                  <h3>${escapeHtml(f.title)}</h3>
+                  <div class="meta-tags">
+                    <span class="tag">${escapeHtml(f.levelLabel)}</span>
+                    ${termTag}
+                    ${sizeTag}
+                  </div>
+                </div>
+              </div>
+              <div class="file-actions">
+                <a class="btn-action btn-open" href="${f.url}" target="_blank" rel="noopener">فتح الملف</a>
+                <a class="btn-action btn-download" href="${f.url}" download>تحميل</a>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      container.innerHTML = `<div class="files-grid">${cardsHtml}</div>`;
+    }
+
+    async function fetchFromGitHub() {
+      // Git Trees API fetches root and any subfolders in a single request
+      const treeUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/git/trees/${BRANCH}?recursive=1`;
+      const res = await fetch(treeUrl, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data.tree) throw new Error('Invalid tree response');
+      return data.tree
+        .filter((node) => node.type === 'blob')
+        .map((node) => ({ path: node.path, size: node.size }));
+    }
+
+    function readCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    function writeCache(items) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items }));
+      } catch {}
+    }
+
+    async function loadFiles(forceRefresh = false) {
+      const cacheText = document.getElementById('cacheText');
+      const cached = readCache();
+
+      if (!forceRefresh && cached && Array.isArray(cached.items) && Date.now() - cached.ts < CACHE_TTL_MS) {
+        allFiles = processItems(cached.items);
+        updateCounts();
+        renderFiles();
+        cacheText.textContent = 'محدّث تلقائياً';
+        return;
+      }
+
+      if (forceRefresh) {
+        document.getElementById('statusText').textContent = 'جارٍ تحديث القائمة...';
+      }
+
+      try {
+        const rawItems = await fetchFromGitHub();
+        writeCache(rawItems);
+        allFiles = processItems(rawItems);
+        updateCounts();
+        renderFiles();
+        cacheText.textContent = 'متصل بالمكتبة';
+      } catch (err) {
+        if (cached && Array.isArray(cached.items)) {
+          allFiles = processItems(cached.items);
+          updateCounts();
+          renderFiles();
+          cacheText.textContent = 'نسخة محفوظة (دون اتصال)';
+        } else {
+          document.getElementById('statusText').textContent = 'تعذّر جلب القائمة مؤقتاً';
+          document.getElementById('filesContainer').innerHTML = `
+            <div class="state-box">
+              <p>تعذّر تحميل قائمة الملفات حالياً بسبب ضعف الاتصال أو ضغط الطلبات.</p>
+              <a class="btn-action btn-open" style="display:inline-flex;padding:10px 18px;"
+                 href="https://github.com/${REPO_OWNER}/${REPO_NAME}" target="_blank" rel="noopener">
+                فتح مكتبة الملفات مباشرة
+              </a>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // Events
+    document.getElementById('levelTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentLevel = btn.dataset.level;
+      renderFiles();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderFiles);
+    document.getElementById('refreshBtn').addEventListener('click', () => loadFiles(true));
+
+    // PWA Install Prompt
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBar').classList.add('visible');
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('installBar').classList.remove('visible');
+      }
+      deferredPrompt = null;
+    });
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    loadFiles(false);
+  </script>
+</body>
+</html>
